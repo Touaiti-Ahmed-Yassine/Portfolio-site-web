@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Touaiti Ahmed Yassine – Développeur Web</title>
+    <meta
+      name="description"
+      content="Portfolio de [Touaiti Ahmed Yassine], développeur web full-stack passionné par React, Node.js et les interfaces modernes."
+    />
+
+    <!-- Police Google (facultatif mais jolie) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #1a1a1a;
+        --accent: #0066ff;
+        --gray: #666;
+        --light: #f8f9fa;
+        --border: #e0e0e0;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1117;
+          --text: #e6edf3;
+          --accent: #58a6ff;
+          --gray: #8b949e;
+          --light: #161b22;
+          --border: #30363d;
+        }
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .nav-links a {
+        margin-left: 2rem;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 120px 2rem 4rem;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 4rem 0;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero .title {
+        font-size: 1.8rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+      }
+
+      }
+
+      .hero p {
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        font-size: 1.2rem;
+        color: var(--gray);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background: var(--accent);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,102,255,0.2);
+      }
+
+      section {
+        margin: 6rem 0;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      h2::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: var(--accent);
+        margin: 1rem auto 0;
+        border-radius: 2px;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card {
+        background: var(--light);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+      }
+
+      .project-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .project-info {
+        padding: 1.5rem;
+      }
+
+      .project-info h3 {
+        margin-bottom: 0.8rem;
+        font-size: 1.4rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+
+      .tag {
+        background: var(--border);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: var(--gray);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      .skill-item {
+        padding: 1.5rem;
+        background: var(--light);
+        border-radius: 12px;
+      }
+
+      .skill-item strong {
+        display: block;
+        margin-top: 0.8rem;
+        color: var(--accent);
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: var(--light);
+        color: var(--gray);
+        margin-top: 6rem;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 { font-size: 2.8rem; }
+        .hero .title { font-size: 1.5rem; }
+        .nav-links a { margin-left: 1rem; font-size: 0.95rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#" class="logo">Touaiti Ahmed Yassine</a>
+        <div class="nav-links">
+          <a href="#projects">Projets</a>
+          <a href="#skills">Compétences</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <h1>
+          Salut, je suis
+          <span style="color: var(--accent)">Touaiti Ahmed Yassine</span>
+        </h1>
+        <p class="title">Développeur Web Full-Stack</p>
+        <p>
+          Je crée des sites et applications modernes avec React, Node.js,
+          Tailwind et bien d’autres technologies passionnantes.
+        </p>
+        <a href="#contact" class="btn">Me contacter</a>
+      </section>
+
+      <!-- PROJETS -->
+      <section id="projects">
+        <h2>Mes projets</h2>
+        <div class="projects-grid">
+          <!-- Projet 1 -->
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+              alt="Projet 1"
+            />
+            <div class="project-info">
+              <h3>E-commerce Next.js</h3>
+              <p>
+                Boutique en ligne complète avec panier, paiement Stripe et
+                tableau de bord admin.
+              </p>
+              <div class="tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Stripe</span>
+                <span class="tag">Prisma</span>
+              </div>
+              <a
+                href="https://github.com"
+                target="_blank"
+                class="btn"
+                style="padding: 8px 16px; font-size: 0.9rem; margin-top: 0.5rem"
+                >Voir le code</a
+              >
+            </div>
+          </div>
+
+          <!-- Projet 2 -->
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800"
+              alt="Projet 2"
+            />
+            <div class="project-info">
+              <h3>Dashboard Analytics</h3>
+              <p>
+                Tableau de bord en temps réel avec graphiques interactifs et
+                authentification.
+              </p>
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">Chart.js</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MongoDB</span>
+              </div>
+              <a
+                href="https://github.com"
+                target="_blank"
+                class="btn"
+                style="padding: 8px 16px; font-size: 0.9rem; margin-top: 0.5rem"
+                >Voir le code</a
+              >
+            </div>
+          </div>
+
+          <!-- Projet 3 -->
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+              alt="Projet 3"
+            />
+            <div class="project-info">
+              <h3>Portfolio 3D</h3>
+              <p>
+                Portfolio créatif avec animations Three.js et effets parallax.
+              </p>
+              <div class="tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">GSAP</span>
+                <span class="tag">Vite</span>
+              </div>
+              <a
+                href="https://github.com"
+                target="_blank"
+                class="btn"
+                style="padding: 8px 16px; font-size: 0.9rem; margin-top: 0.5rem"
+                >Voir le code</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPÉTENCES -->
+      <section id="skills">
+        <h2>Compétences</h2>
+        <div class="skills-grid">
+          <div class="skill-item">🌐<strong>HTML / CSS</strong></div>
+          <div class="skill-item">⚛️<strong>React</strong></div>
+          <div class="skill-item">🔼<strong>Next.js</strong></div>
+          <div class="skill-item">🟨<strong>JavaScript</strong></div>
+          <div class="skill-item">🟩<strong>Node.js</strong></div>
+          <div class="skill-item">🗄<strong>MongoDB</strong></div>
+          <div class="skill-item">🐘<strong>PostgreSQL</strong></div>
+          <div class="skill-item">🎨<strong>Tailwind</strong></div>
+          <div class="skill-item">🐙<strong>Git / GitHub</strong></div>
+          <div class="skill-item">🚀<strong>Vercel / Netlify</strong></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2>On travaille ensemble ?</h2>
+        <p
+          style="
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+          "
+        >
+          Disponible pour du freelance ou un CDI. N’hésite pas à m’envoyer un
+          message !
+        </p>
+        <div style="text-align: center">
+          <a href="touaitiahmedyassine@gmail.com" class="btn"
+            >touaitiahmedyassine@gmail.com</a
+          >
+          <a
+            href="https://linkedin.com/in/tonprofil"
+            target="_blank"
+            class="btn"
+            style="background: #0a66c2; margin-left: 1rem"
+            >LinkedIn</a
+          >
+          <a
+            href="https://github.com/Touaiti-Ahmed-Yassine "
+            target="_blank"
+            class="btn"
+            style="background: #333; margin-left: 1rem"
+            >GitHub</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2025 Touaiti Ahmed Yassine – Développeur Web Full-Stack</footer>
+  </body>
+</html>
